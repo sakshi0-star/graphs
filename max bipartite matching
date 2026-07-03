@@ -1,0 +1,59 @@
+def bpm(u, graph, seen, matchR, M):
+
+    for v in range(M):
+
+        # If applicant u interested in job v
+        # and job v not seen
+        if graph[u][v] == 1 and not seen[v]:
+
+            seen[v] = True
+
+            # If job not assigned OR
+            # previously assigned applicant can be shifted
+            if matchR[v] == -1 or bpm(matchR[v], graph, seen, matchR, M):
+
+                matchR[v] = u
+                return True
+
+    return False
+
+
+def maxBPM(graph, N, M):
+
+    # matchR[j] = applicant assigned to job j
+    matchR = [-1] * M
+
+    result = 0
+
+    # Try every applicant
+    for u in range(N):
+
+        seen = [False] * M
+
+        if bpm(u, graph, seen, matchR, M):
+            result += 1
+
+    return result
+
+
+# ---------- INPUT ----------
+
+N = int(input("Enter number of applicants: "))
+M = int(input("Enter number of jobs: "))
+
+print("\nEnter adjacency matrix:")
+print("1 means applicant interested in job")
+print("0 means not interested\n")
+
+graph = []
+
+for i in range(N):
+
+    row = list(map(int, input().split()))
+    graph.append(row)
+
+# ---------- OUTPUT ----------
+
+ans = maxBPM(graph, N, M)
+
+print("\nMaximum Bipartite Matching =", ans)
